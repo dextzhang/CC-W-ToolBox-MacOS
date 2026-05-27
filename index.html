@@ -23,13 +23,12 @@
   <!-- Sequential Script Loading (Compatible with local double-click file:// protocol) -->
   <script src="src/utils/storage.js" defer></script>
   <script src="src/components/note-card.js" defer></script>
-  <script src="src/components/quick-tool.js" defer></script>
   <script src="src/main.js" defer></script>
 </head>
 <body class="macos-bg flex flex-col h-screen w-screen overflow-hidden text-sm relative">
 
   <!-- macOS Top Menu Bar -->
-  <div class="menu-bar flex items-center justify-between px-4 text-xs text-white/95 select-none">
+  <div class="menu-bar flex items-center justify-between px-4 text-xs text-white/95 select-none font-sans">
     <div class="flex items-center space-x-4">
       <span class="font-bold text-sm hover:bg-white/10 px-2 py-0.5 rounded cursor-default transition">🍏</span>
       <span class="font-semibold hover:bg-white/10 px-2 py-0.5 rounded cursor-default transition">CC‑ToolBox</span>
@@ -41,37 +40,37 @@
     </div>
     
     <div class="flex items-center space-x-3">
-      <!-- Quick Control custom element -->
-      <quick-tool class="scale-90 origin-right"></quick-tool>
-      <span class="hover:bg-white/10 px-2 py-0.5 rounded cursor-default transition flex items-center gap-1 text-sm">
-        📶
-      </span>
-      <span class="hover:bg-white/10 px-2 py-0.5 rounded cursor-default transition flex items-center gap-1 font-semibold">
-        🔋 100%
-      </span>
-      <span id="menu-time" class="hover:bg-white/10 px-2 py-0.5 rounded cursor-default font-medium transition">周三 17:41</span>
+      <!-- Minimalist Quick-Action Toggles (No text, prevents overflow) -->
+      <button class="hover:bg-white/15 p-1 rounded transition flex items-center justify-center w-6 h-6 text-sm" onclick="document.dispatchEvent(new CustomEvent('add-note'))" title="快捷新建笔记">➕</button>
+      <button class="hover:bg-white/15 p-1 rounded transition flex items-center justify-center w-6 h-6 text-sm" onclick="document.dispatchEvent(new CustomEvent('toggle-theme'))" title="切换深色/浅色模式">🌓</button>
+      
+      <span class="text-white/20 text-xs">|</span>
+      
+      <span class="hover:bg-white/10 p-1 rounded cursor-default transition flex items-center text-sm" title="网络已连接">📶</span>
+      <span class="hover:bg-white/10 px-1.5 py-0.5 rounded cursor-default transition flex items-center gap-1 font-semibold text-xxs font-display" title="电量已充满">🔋 100%</span>
+      <span id="menu-time" class="hover:bg-white/10 px-2 py-0.5 rounded cursor-default font-medium transition font-display">--:--</span>
     </div>
   </div>
 
   <!-- macOS Desktop (Dynamic Window Container) -->
   <div id="desktop" class="flex-1 w-full relative">
     
-    <!-- Desktop Shortcuts -->
+    <!-- Desktop Shortcuts with Premium Gradients -->
     <div class="desktop-shortcuts select-none">
       <div class="desktop-icon" onclick="openWindow('launchpad-window', '启动台', '🚀', renderLaunchpadTool)">
-        <div class="desktop-icon-img">🚀</div>
+        <div class="desktop-icon-img bg-gradient-to-tr from-indigo-600 to-purple-400 text-white shadow-md">🚀</div>
         <div class="desktop-icon-text">启动台</div>
       </div>
       <div class="desktop-icon" onclick="openWindow('notes-window', '笔记本', '📝', renderNotesTool)">
-        <div class="desktop-icon-img">📝</div>
+        <div class="desktop-icon-img bg-gradient-to-tr from-amber-500 to-yellow-350 text-white shadow-md">📝</div>
         <div class="desktop-icon-text">我的笔记</div>
       </div>
       <div class="desktop-icon" onclick="openWindow('todo-window', '提醒事项', '✅', renderTodoTool)">
-        <div class="desktop-icon-img">✅</div>
+        <div class="desktop-icon-img bg-gradient-to-tr from-sky-500 to-blue-500 text-white shadow-md">✅</div>
         <div class="desktop-icon-text">提醒事项</div>
       </div>
       <div class="desktop-icon" onclick="openWindow('pomodoro-window', '番茄计时', '⏱️', renderPomodoroTool)">
-        <div class="desktop-icon-img">⏱️</div>
+        <div class="desktop-icon-img bg-gradient-to-tr from-rose-500 to-orange-400 text-white shadow-md">⏱️</div>
         <div class="desktop-icon-text">番茄钟</div>
       </div>
     </div>
@@ -82,38 +81,39 @@
   <div class="dock-container select-none">
     <div class="dock">
       <div class="dock-item" data-window-id="launchpad-window" data-title="启动台" data-emoji="🚀">
-        <span class="text-2.5xl">🚀</span>
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-450 text-white shadow-md flex items-center justify-center text-xl transition-all duration-200 hover:scale-105">🚀</div>
         <span class="tooltip">启动台</span>
         <div class="dock-item-dot"></div>
       </div>
       <div class="w-px h-8 bg-white/20 self-center"></div>
+      
       <div class="dock-item" data-window-id="notes-window" data-title="笔记本" data-emoji="📝">
-        <span class="text-2.5xl">📝</span>
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-yellow-350 text-white shadow-md flex items-center justify-center text-xl transition-all duration-200 hover:scale-105">📝</div>
         <span class="tooltip">笔记本</span>
         <div class="dock-item-dot"></div>
       </div>
       <div class="dock-item" data-window-id="todo-window" data-title="提醒事项" data-emoji="✅">
-        <span class="text-2.5xl">✅</span>
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-450 to-blue-500 text-white shadow-md flex items-center justify-center text-xl transition-all duration-200 hover:scale-105">✅</div>
         <span class="tooltip">提醒事项</span>
         <div class="dock-item-dot"></div>
       </div>
       <div class="dock-item" data-window-id="pomodoro-window" data-title="番茄计时" data-emoji="⏱️">
-        <span class="text-2.5xl">⏱️</span>
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-rose-500 to-orange-400 text-white shadow-md flex items-center justify-center text-xl transition-all duration-200 hover:scale-105">⏱️</div>
         <span class="tooltip">番茄计时</span>
         <div class="dock-item-dot"></div>
       </div>
       <div class="dock-item" data-window-id="calendar-window" data-title="日历" data-emoji="📅">
-        <span class="text-2.5xl">📅</span>
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-red-500 to-rose-450 text-white shadow-md flex items-center justify-center text-xl transition-all duration-200 hover:scale-105">📅</div>
         <span class="tooltip">日历</span>
         <div class="dock-item-dot"></div>
       </div>
       <div class="dock-item" data-window-id="clipboard-window" data-title="剪贴板" data-emoji="📋">
-        <span class="text-2.5xl">📋</span>
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 text-white shadow-md flex items-center justify-center text-xl transition-all duration-200 hover:scale-105">📋</div>
         <span class="tooltip">剪贴板历史</span>
         <div class="dock-item-dot"></div>
       </div>
       <div class="dock-item" data-window-id="shortcuts-window" data-title="常用导航" data-emoji="🔗">
-        <span class="text-2.5xl">🔗</span>
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-450 text-white shadow-md flex items-center justify-center text-xl transition-all duration-200 hover:scale-105">🔗</div>
         <span class="tooltip">常用导航</span>
         <div class="dock-item-dot"></div>
       </div>

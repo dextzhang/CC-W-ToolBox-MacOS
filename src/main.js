@@ -618,32 +618,32 @@ function renderShortcutsTool(container) {
 // Renderers: 7. Launchpad
 function renderLaunchpadTool(container) {
   const apps = [
-    { id: 'notes-window', title: '笔记本', emoji: '📝', renderFn: 'renderNotesTool' },
-    { id: 'todo-window', title: '提醒事项', emoji: '✅', renderFn: 'renderTodoTool' },
-    { id: 'pomodoro-window', title: '番茄计时', emoji: '⏱️', renderFn: 'renderPomodoroTool' },
-    { id: 'calendar-window', title: '日历', emoji: '📅', renderFn: 'renderCalendarTool' },
-    { id: 'clipboard-window', title: '剪贴板', emoji: '📋', renderFn: 'renderClipboardTool' },
-    { id: 'shortcuts-window', title: '常用导航', emoji: '🔗', renderFn: 'renderShortcutsTool' },
-    { id: 'password-gen-window', title: '密保助手', emoji: '🔑', renderFn: 'renderPasswordGenTool' },
-    { id: 'converter-window', title: '进制换算', emoji: '🧮', renderFn: 'renderConverterTool' },
-    { id: 'counter-window', title: '字数统计', emoji: '✍️', renderFn: 'renderCounterTool' },
-    { id: 'json-window', title: 'JSON 解析', emoji: '🌐', renderFn: 'renderJsonTool' },
-    { id: 'coder-window', title: '编解码器', emoji: '🛠️', renderFn: 'renderCoderTool' },
-    { id: 'color-window', title: '调色配调', emoji: '🎨', renderFn: 'renderColorTool' },
-    { id: 'days-matter-window', title: '倒数纪念', emoji: '⏳', renderFn: 'renderDaysMatterTool' },
-    { id: 'ambient-window', title: '白噪音', emoji: '🌧️', renderFn: 'renderAmbientTool' },
-    { id: 'scratchpad-window', title: '手写涂鸦', emoji: '🖌️', renderFn: 'renderScratchpadTool' },
-    { id: 'network-window', title: '网络状态', emoji: '🔌', renderFn: 'renderNetworkTool' }
+    { id: 'notes-window', title: '笔记本', emoji: '📝', gradient: 'from-amber-500 to-yellow-350', renderFn: 'renderNotesTool' },
+    { id: 'todo-window', title: '提醒事项', emoji: '✅', gradient: 'from-sky-450 to-blue-500', renderFn: 'renderTodoTool' },
+    { id: 'pomodoro-window', title: '番茄计时', emoji: '⏱️', gradient: 'from-rose-500 to-orange-400', renderFn: 'renderPomodoroTool' },
+    { id: 'calendar-window', title: '日历', emoji: '📅', gradient: 'from-red-505 to-rose-450', renderFn: 'renderCalendarTool' },
+    { id: 'clipboard-window', title: '剪贴板', emoji: '📋', gradient: 'from-emerald-500 to-teal-400', renderFn: 'renderClipboardTool' },
+    { id: 'shortcuts-window', title: '常用导航', emoji: '🔗', gradient: 'from-cyan-500 to-blue-450', renderFn: 'renderShortcutsTool' },
+    { id: 'password-gen-window', title: '密保助手', emoji: '🔑', gradient: 'from-slate-600 to-gray-400', renderFn: 'renderPasswordGenTool' },
+    { id: 'converter-window', title: '进制换算', emoji: '🧮', gradient: 'from-amber-600 to-orange-400', renderFn: 'renderConverterTool' },
+    { id: 'counter-window', title: '字数统计', emoji: '✍️', gradient: 'from-emerald-600 to-green-400', renderFn: 'renderCounterTool' },
+    { id: 'json-window', title: 'JSON 解析', emoji: '🌐', gradient: 'from-cyan-600 to-teal-500', renderFn: 'renderJsonTool' },
+    { id: 'coder-window', title: '编解码器', emoji: '🛠️', gradient: 'from-blue-700 to-indigo-500', renderFn: 'renderCoderTool' },
+    { id: 'color-window', title: '调色配调', emoji: '🎨', gradient: 'from-pink-500 via-red-400 to-yellow-300', renderFn: 'renderColorTool' },
+    { id: 'days-matter-window', title: '倒数纪念', emoji: '⏳', gradient: 'from-fuchsia-600 to-pink-400', renderFn: 'renderDaysMatterTool' },
+    { id: 'ambient-window', title: '白噪音', emoji: '🌧️', gradient: 'from-indigo-500 to-sky-450', renderFn: 'renderAmbientTool' },
+    { id: 'scratchpad-window', title: '手写涂鸦', emoji: '🖌️', gradient: 'from-purple-500 to-pink-400', renderFn: 'renderScratchpadTool' },
+    { id: 'network-window', title: '网络状态', emoji: '🔌', gradient: 'from-teal-650 to-emerald-450', renderFn: 'renderNetworkTool' }
   ];
 
   container.innerHTML = `
-    <div class="flex flex-col h-full">
-      <h2 class="text-base font-bold text-gray-800 dark:text-gray-100 mb-4 font-sans">🚀 启动台 Applications</h2>
-      <div class="grid grid-cols-4 gap-4 overflow-y-auto flex-1 pr-1 style-scrollbar text-center">
+    <div class="flex flex-col h-full font-sans">
+      <h2 class="text-base font-bold text-gray-800 dark:text-gray-100 mb-5 font-display">🚀 启动台 Applications</h2>
+      <div class="grid grid-cols-4 gap-6 overflow-y-auto flex-1 pr-1 style-scrollbar text-center py-2">
         ${apps.map(app => `
-          <div class="flex flex-col items-center justify-center p-3 rounded-xl hover:bg-white/40 dark:hover:bg-black/35 hover:shadow-xs transition cursor-pointer" onclick="closeWindow('launchpad-window'); openWindow('${app.id}', '${app.title}', '${app.emoji}', window['${app.renderFn}']);">
-            <div class="text-3.5xl mb-2">${app.emoji}</div>
-            <div class="text-xs font-semibold text-gray-700 dark:text-gray-200 truncate w-full">${app.title}</div>
+          <div class="flex flex-col items-center justify-center p-2 rounded-2xl hover:bg-white/45 dark:hover:bg-black/35 hover:shadow-xs transition duration-200 cursor-pointer group" onclick="closeWindow('launchpad-window'); openWindow('${app.id}', '${app.title}', '${app.emoji}', window['${app.renderFn}']);">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-tr ${app.gradient} text-white shadow-md flex items-center justify-center text-2xl transition duration-200 group-hover:scale-105 group-hover:shadow-lg">${app.emoji}</div>
+            <div class="text-xxs font-semibold text-gray-700 dark:text-gray-250 truncate w-full mt-2 font-sans">${app.title}</div>
           </div>
         `).join('')}
       </div>
