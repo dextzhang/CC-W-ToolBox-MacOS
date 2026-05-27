@@ -1,19 +1,124 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CC‑W‑CC2ToolBox Demo</title>
-  <!-- Tailwind via CDN -->
+  <title>CC‑W‑CC2ToolBox macOS Demo</title>
+  
+  <!-- macOS Styling Stylesheet -->
+  <link rel="stylesheet" href="src/macos.css" />
+  
+  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script type="module" src="src/main.js" defer></script>
-</head>
-<body class="bg-gray-100 p-4">
-  <header class="mb-4 flex items-center justify-between">
-    <h1 class="text-2xl font-bold">CC‑W‑CC2ToolBox</h1>
-    <quick-tool></quick-tool>
-  </header>
-  <section id="notes" class="grid gap-4 md:grid-cols-2"></section>
+  <script>
+    // Enable Tailwind Class-based Dark Mode
+    tailwind.config = {
+      darkMode: 'class'
+    }
+  </script>
+  
+  <!-- DOMPurify (for secure user input rendering) -->
   <script src="https://cdn.jsdelivr.net/npm/dompurify@2.4.0/dist/purify.min.js"></script>
+  
+  <!-- Sequential Script Loading (Compatible with local double-click file:// protocol) -->
+  <script src="src/utils/storage.js" defer></script>
+  <script src="src/components/note-card.js" defer></script>
+  <script src="src/components/quick-tool.js" defer></script>
+  <script src="src/main.js" defer></script>
+</head>
+<body class="macos-bg flex flex-col h-screen w-screen overflow-hidden text-sm relative">
+
+  <!-- macOS Top Menu Bar -->
+  <div class="menu-bar flex items-center justify-between px-4 text-xs text-white/95 select-none">
+    <div class="flex items-center space-x-4">
+      <span class="font-bold text-sm hover:bg-white/10 px-2 py-0.5 rounded cursor-default transition">🍏</span>
+      <span class="font-semibold hover:bg-white/10 px-2 py-0.5 rounded cursor-default transition">CC‑ToolBox</span>
+      <span class="hover:bg-white/10 px-2 py-0.5 rounded cursor-default transition hidden md:inline-block">文件</span>
+      <span class="hover:bg-white/10 px-2 py-0.5 rounded cursor-default transition hidden md:inline-block">编辑</span>
+      <span class="hover:bg-white/10 px-2 py-0.5 rounded cursor-default transition hidden md:inline-block">显示</span>
+      <span class="hover:bg-white/10 px-2 py-0.5 rounded cursor-default transition hidden md:inline-block">窗口</span>
+      <span class="hover:bg-white/10 px-2 py-0.5 rounded cursor-default transition hidden md:inline-block">帮助</span>
+    </div>
+    
+    <div class="flex items-center space-x-3">
+      <!-- Quick Control custom element -->
+      <quick-tool class="scale-90 origin-right"></quick-tool>
+      <span class="hover:bg-white/10 px-2 py-0.5 rounded cursor-default transition flex items-center gap-1 text-sm">
+        📶
+      </span>
+      <span class="hover:bg-white/10 px-2 py-0.5 rounded cursor-default transition flex items-center gap-1 font-semibold">
+        🔋 100%
+      </span>
+      <span id="menu-time" class="hover:bg-white/10 px-2 py-0.5 rounded cursor-default font-medium transition">周三 17:41</span>
+    </div>
+  </div>
+
+  <!-- macOS Desktop (Dynamic Window Container) -->
+  <div id="desktop" class="flex-1 w-full relative">
+    
+    <!-- Desktop Shortcuts -->
+    <div class="desktop-shortcuts select-none">
+      <div class="desktop-icon" onclick="openWindow('launchpad-window', '启动台', '🚀', renderLaunchpadTool)">
+        <div class="desktop-icon-img">🚀</div>
+        <div class="desktop-icon-text">启动台</div>
+      </div>
+      <div class="desktop-icon" onclick="openWindow('notes-window', '笔记本', '📝', renderNotesTool)">
+        <div class="desktop-icon-img">📝</div>
+        <div class="desktop-icon-text">我的笔记</div>
+      </div>
+      <div class="desktop-icon" onclick="openWindow('todo-window', '提醒事项', '✅', renderTodoTool)">
+        <div class="desktop-icon-img">✅</div>
+        <div class="desktop-icon-text">提醒事项</div>
+      </div>
+      <div class="desktop-icon" onclick="openWindow('pomodoro-window', '番茄计时', '⏱️', renderPomodoroTool)">
+        <div class="desktop-icon-img">⏱️</div>
+        <div class="desktop-icon-text">番茄钟</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Floating Dock -->
+  <div class="dock-container select-none">
+    <div class="dock">
+      <div class="dock-item" data-window-id="launchpad-window" data-title="启动台" data-emoji="🚀">
+        <span class="text-2.5xl">🚀</span>
+        <span class="tooltip">启动台</span>
+        <div class="dock-item-dot"></div>
+      </div>
+      <div class="w-px h-8 bg-white/20 self-center"></div>
+      <div class="dock-item" data-window-id="notes-window" data-title="笔记本" data-emoji="📝">
+        <span class="text-2.5xl">📝</span>
+        <span class="tooltip">笔记本</span>
+        <div class="dock-item-dot"></div>
+      </div>
+      <div class="dock-item" data-window-id="todo-window" data-title="提醒事项" data-emoji="✅">
+        <span class="text-2.5xl">✅</span>
+        <span class="tooltip">提醒事项</span>
+        <div class="dock-item-dot"></div>
+      </div>
+      <div class="dock-item" data-window-id="pomodoro-window" data-title="番茄计时" data-emoji="⏱️">
+        <span class="text-2.5xl">⏱️</span>
+        <span class="tooltip">番茄计时</span>
+        <div class="dock-item-dot"></div>
+      </div>
+      <div class="dock-item" data-window-id="calendar-window" data-title="日历" data-emoji="📅">
+        <span class="text-2.5xl">📅</span>
+        <span class="tooltip">日历</span>
+        <div class="dock-item-dot"></div>
+      </div>
+      <div class="dock-item" data-window-id="clipboard-window" data-title="剪贴板" data-emoji="📋">
+        <span class="text-2.5xl">📋</span>
+        <span class="tooltip">剪贴板历史</span>
+        <div class="dock-item-dot"></div>
+      </div>
+      <div class="dock-item" data-window-id="shortcuts-window" data-title="常用导航" data-emoji="🔗">
+        <span class="text-2.5xl">🔗</span>
+        <span class="tooltip">常用导航</span>
+        <div class="dock-item-dot"></div>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
